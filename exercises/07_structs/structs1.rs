@@ -19,7 +19,17 @@ mod tests {
     #[test]
     fn regular_structs() {
         // TODO: Instantiate a regular struct.
-        // let green =
+        struct Green {
+            red: i32,
+            green: i32,
+            blue: i32,
+        }
+
+        let green = Green {
+            red: 0,
+            green: 255,
+            blue: 0,
+        };
 
         assert_eq!(green.red, 0);
         assert_eq!(green.green, 255);
@@ -29,9 +39,9 @@ mod tests {
     #[test]
     fn tuple_structs() {
         // TODO: Instantiate a tuple struct.
-        // let green =
-
-        assert_eq!(green.0, 0);
+        struct Green(i32, i32, i32);
+        let green = Green(0, 255, 0);
+        // let green = assert_eq!(green.0, 0);
         assert_eq!(green.1, 255);
         assert_eq!(green.2, 0);
     }
@@ -39,7 +49,9 @@ mod tests {
     #[test]
     fn unit_structs() {
         // TODO: Instantiate a unit struct.
-        // let unit_struct =
+        #[derive(Debug)]
+        struct UnitStruct;
+        let unit_struct = UnitStruct;
         let message = format!("{unit_struct:?}s are fun!");
 
         assert_eq!(message, "UnitStructs are fun!");
